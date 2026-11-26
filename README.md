@@ -1,123 +1,60 @@
-<div align="center">
-
 # 人生小説
 
-**あなたへの問いから、一冊の物語を綴る AI 小説ジェネレーター**
+> いくつかの問いに答えるだけで、あなたを主人公にした物語が生まれる。
 
-![PHP](https://img.shields.io/badge/PHP-8.0+-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![OpenAI](https://img.shields.io/badge/OpenAI-GPT-412991?style=for-the-badge&logo=openai&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![License](https://img.shields.io/badge/License-MIT-3DA639?style=for-the-badge)
+`PHP 8`&nbsp;&nbsp;`OpenAI`&nbsp;&nbsp;`MIT`
 
-</div>
+───────────────
 
----
+## Overview
 
-## 📖 概要
+人生小説は、いくつかの問いに答えていくだけで、あなた自身を主人公にした短い物語を生成する Web アプリケーション。回答をもとに OpenAI の言語モデルが文章を紡ぎ、和紙と墨をイメージした誌面に一冊の本として綴じられる。
 
-人生小説は、いくつかの問いに答えていくだけで、あなた自身を主人公にした短い物語を生成する Web アプリケーションです。回答をもとに OpenAI の言語モデルが文章を紡ぎ、和紙と墨をイメージした誌面に一冊の本として綴じられます。
+## Features
 
----
+- 回答に応じて問いを重ね、物語の素材を集める対話形式
+- 集めた回答からタイトルと本文を自動生成
+- 題簽・子持ち罫・朱の印をあしらった縦書き風の誌面
+- 固有の URL で閲覧・共有
+- Discord Webhook による完成通知（任意）
 
-## ✨ 主な機能
+## Requirements
 
-* **対話形式の問いかけ** — 回答に応じて追加の質問を重ね、物語の素材を集める
-* **AI による物語生成** — 集めた回答からタイトルと本文を自動で生成
-* **本としての表示** — 題簽・子持ち罫・朱の印をあしらった縦書き風の誌面
-* **共有リンク** — 生成した物語を固有の URL で閲覧・共有
-* **Discord 通知**（任意） — 新しい物語の完成を Webhook で通知
+- PHP 8.0 以上（cURL 拡張）
+- OpenAI API キー
+- `data/` への書き込み権限
 
----
-
-## 🛠️ 技術仕様
-
-| 項目 | 詳細 |
-|------|------|
-| 言語 | PHP 8.0 以上 |
-| 生成 | OpenAI Chat Completions API |
-| フロントエンド | Vanilla JavaScript / CSS |
-| データ保存 | ファイルベース（`data/*.json`） |
-| 依存ライブラリ | なし |
-
----
-
-## 📋 必要環境
-
-* PHP 8.0 以上（cURL 拡張）
-* OpenAI API キー
-* `data/` ディレクトリへの書き込み権限
-
----
-
-## 🚀 セットアップ
-
-1. リポジトリを配置:
+## Setup
 
 ```bash
 git clone https://github.com/JP-WHack/jinsei-novel.git
-```
-
-2. 設定ファイルを用意し、API キーを記入:
-
-```bash
 cp config.example.php config.php
 ```
+
+`config.php` に API キーを記入する。`.gitignore` 対象なので公開されない。環境変数 `OPENAI_API_KEY` からも読み込める。
 
 ```php
 <?php
 return [
-    'openai_api_key'     => 'sk-...',   // 自分の OpenAI API キー
-    'discord_webhook'    => '',          // 任意
-    'discord_view_url'   => '',          // 任意
-    'discord_create_url' => '',          // 任意
+    'openai_api_key'     => 'sk-...',
+    'discord_webhook'    => '',
+    'discord_view_url'   => '',
+    'discord_create_url' => '',
 ];
 ```
 
-3. `data/` に書き込み権限を付与し、ブラウザでアクセスします。
+## Usage
 
-> 🔑 `config.php` は `.gitignore` 対象です。API キーは環境変数 `OPENAI_API_KEY` からも読み込めます。
+トップページから「書く」を選び、表示される問いに順番に答える。回答が揃うと物語が生成され、一冊の本として表示される。発行された URL で共有できる。
 
----
+## Notes
 
-## 💻 使い方
+API キーやトークンはコードに直接書かず、`config.php` または環境変数で渡す。生成には OpenAI の API 利用料が発生する。
 
-1. トップページから「書く」を選ぶ
-2. 表示される問いに順番に答える
-3. 回答が揃うと物語が生成され、一冊の本として表示される
-4. 発行された URL で物語を共有する
+## License
 
----
+MIT License — 誰でも自由に利用・改変・再配布できる。詳細は [LICENSE](LICENSE) を参照。
 
-## 📁 ディレクトリ構成
+───────────────
 
-```
-jinsei/
-├── index.php          トップ
-├── create.php         問いかけ・生成画面
-├── view.php           物語の閲覧
-├── api.php            生成 API（OpenAI 連携）
-├── config.example.php 設定テンプレート
-├── partials/          共通パーツ（本・題字・奥付）
-├── assets/            CSS / JS
-└── data/              生成した物語（.gitignore 対象）
-```
-
----
-
-## 🔒 設定とキーの扱い
-
-* API キーやトークンはコードに直接書かず、`config.php` または環境変数で渡してください
-* 生成には OpenAI の API 利用料が発生します
-
----
-
-## 📄 ライセンス
-
-MIT License
-
----
-
-<div align="center">
-  <sub><i>あなたへの問いから、一冊の物語を。</i></sub><br>
-  <sub>© 2026 <a href="https://github.com/JP-WHack">JP-WHack</a></sub>
-</div>
+<sub>MIT License · JP-WHack</sub>
