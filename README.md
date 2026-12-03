@@ -1,6 +1,6 @@
 # 人生小説
 
-> いくつかの問いに答えるだけで、あなたを主人公にした物語が生まれる。
+> 問いに答えていくほど、あなた自身が主人公の一冊の小説になる。
 
 `PHP 8`&nbsp;&nbsp;`OpenAI`&nbsp;&nbsp;`MIT`
 
@@ -27,7 +27,7 @@
 ## Setup
 
 ```bash
-git clone https://github.com/JP-WHack/jinsei-novel.git
+git clone https://github.com/JP-WHack/lifescript.git
 cp config.example.php config.php
 ```
 
